@@ -148,7 +148,7 @@ class GraphLoader:
             MERGE (s:StatutorySection {identifier: $id})
             ON CREATE SET
                 s.section_num = $section_num,
-                s.section_identifier = $section_id,
+                s.section_id_short = $section_id,
                 s.heading = $heading,
                 s.full_text = $full_text,
                 s.domain = $domain,
@@ -199,7 +199,7 @@ class GraphLoader:
                 functions_json: $functions,
                 waivable: $waivable,
                 waiver_authority: $waiver_auth,
-                contains_notwithstanding: $notw,
+                notwithstanding: $notw,
                 confidence: $confidence,
                 notes: $notes
             })
@@ -290,20 +290,20 @@ class GraphLoader:
             target_id += f"/{cr.target_citation.subsection}"
         # Upsert minimal target node so the edge can be created
         self._conn.execute(
-            "MERGE (s:StatutorySection {identifier: $id}) ON CREATE SET s.section_num = $id, s.section_identifier = $id, s.full_text = '', s.domain = 'UNKNOWN', s.priority = 3",
+            "MERGE (s:StatutorySection {identifier: $id}) ON CREATE SET s.section_num = $id, s.section_id_short = $id, s.full_text = '', s.domain = 'UNKNOWN', s.priority = 3",
             {"id": target_id},
         )
         self._conn.execute(
             """
             MATCH (src:StatutorySection {identifier: $src_id}),
                   (tgt:StatutorySection {identifier: $tgt_id})
-            CREATE (src)-[:CROSS_REFERENCES {reference_type: $ref_type, context: $ctx}]->(tgt)
+            CREATE (src)-[:CROSS_REFERENCES {reference_type: $ref_type, ctx: $ctx}]->(tgt)
             """,
             {
                 "src_id": envelope.section_identifier,
                 "tgt_id": target_id,
-                "ref_type": cr.reference_type.value,
-                "ctx": cr.context,
+                "ref_type": cr.reference_type.value if cr.reference_type else "GENERAL",
+                "ctx": cr.context or "",
             },
         )
 
