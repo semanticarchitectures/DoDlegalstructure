@@ -113,7 +113,8 @@ class LLMExtractor:
     ):
         self._client = anthropic.AsyncAnthropic()
         self._model = model
-        self._semaphore = asyncio.Semaphore(max_concurrent)
+        self._max_concurrent = max_concurrent
+        self._semaphore: asyncio.Semaphore | None = None  # created inside event loop
         self._staging = staging  # StagingArea | None
 
     # ------------------------------------------------------------------
@@ -125,10 +126,15 @@ class LLMExtractor:
         sections: list[ParsedUnit],
         progress_callback=None,
     ) -> list[ExtractionEnvelope]:
+        # Create semaphore here — inside the running event loop (fixes Python 3.9)
+        self._semaphore = asyncio.Semaphore(self._max_concurrent)
         tasks = [self._extract_one(s, progress_callback) for s in sections]
         return await asyncio.gather(*tasks)
 
     async def extract_one(self, section: ParsedUnit) -> ExtractionEnvelope:
+        # Create semaphore here for single-section calls
+        if self._semaphore is None:
+            self._semaphore = asyncio.Semaphore(self._max_concurrent)
         return await self._extract_one(section, None)
 
     # ------------------------------------------------------------------
