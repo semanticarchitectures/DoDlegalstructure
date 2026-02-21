@@ -1,0 +1,71 @@
+[
+  {"function_id": "ORG.ESTABLISHMENT",       "name": "Organizational Establishment",           "domain": "ORG", "parent_function_id": "",              "description": "Establishment and charter of DoD offices, agencies, and positions"},
+  {"function_id": "ORG.AUTHORITY",           "name": "General Organizational Authority",       "domain": "ORG", "parent_function_id": "",              "description": "General grants of authority to DoD organizations"},
+  {"function_id": "ORG.REPORTING",           "name": "Organizational Reporting",               "domain": "ORG", "parent_function_id": "",              "description": "Reporting relationships between DoD organizations"},
+
+  {"function_id": "ACQ.GEN",                "name": "General Acquisition Authority",          "domain": "ACQ", "parent_function_id": "",              "description": "General acquisition policy and authority (Subpart A)", "chapter_ref": "stA/ptV/sptA"},
+  {"function_id": "ACQ.GEN.POLICY",         "name": "Acquisition Policy",                     "domain": "ACQ", "parent_function_id": "ACQ.GEN",       "description": "DoD-wide acquisition policy"},
+  {"function_id": "ACQ.GEN.AUTHORITY",      "name": "Acquisition Authority",                  "domain": "ACQ", "parent_function_id": "ACQ.GEN",       "description": "Authority to conduct acquisitions"},
+  {"function_id": "ACQ.GEN.OVERSIGHT",      "name": "Acquisition Oversight",                  "domain": "ACQ", "parent_function_id": "ACQ.GEN",       "description": "Oversight of acquisition programs"},
+
+  {"function_id": "ACQ.PLANNING",           "name": "Acquisition Planning",                   "domain": "ACQ", "parent_function_id": "",              "description": "Acquisition planning authorities (Subpart B)", "chapter_ref": "stA/ptV/sptB"},
+  {"function_id": "ACQ.PLANNING.STRATEGY",  "name": "Acquisition Strategy",                   "domain": "ACQ", "parent_function_id": "ACQ.PLANNING",  "description": "Development of acquisition strategies"},
+  {"function_id": "ACQ.PLANNING.REQUIREMENTS","name":"Requirements Determination",             "domain": "ACQ", "parent_function_id": "ACQ.PLANNING",  "description": "Definition and validation of acquisition requirements"},
+
+  {"function_id": "ACQ.CONTRACTS",          "name": "Contracting",                            "domain": "ACQ", "parent_function_id": "",              "description": "Contracting methods and contract types (Subpart C)", "chapter_ref": "stA/ptV/sptC"},
+  {"function_id": "ACQ.CONTRACTS.METHODS",  "name": "Contracting Methods",                    "domain": "ACQ", "parent_function_id": "ACQ.CONTRACTS", "description": "Sealed bidding, negotiation, and other methods"},
+  {"function_id": "ACQ.CONTRACTS.TYPES",    "name": "Contract Types",                         "domain": "ACQ", "parent_function_id": "ACQ.CONTRACTS", "description": "Fixed-price, cost-plus, and other contract types"},
+  {"function_id": "ACQ.CONTRACTS.COMPETITION","name":"Competition Requirements",              "domain": "ACQ", "parent_function_id": "ACQ.CONTRACTS", "description": "Full and open competition requirements"},
+  {"function_id": "ACQ.CONTRACTS.SOLE_SOURCE","name":"Sole Source Authority",                "domain": "ACQ", "parent_function_id": "ACQ.CONTRACTS", "description": "Exceptions to competition requirements"},
+  {"function_id": "ACQ.CONTRACTS.PRICING",  "name": "Contract Pricing",                       "domain": "ACQ", "parent_function_id": "ACQ.CONTRACTS", "description": "Cost or pricing data, truth in negotiations"},
+  {"function_id": "ACQ.CONTRACTS.SUBCONTRACTING","name":"Subcontracting",                   "domain": "ACQ", "parent_function_id": "ACQ.CONTRACTS", "description": "Subcontracting plans and requirements"},
+
+  {"function_id": "ACQ.PROVISIONS",         "name": "General Contracting Provisions",         "domain": "ACQ", "parent_function_id": "",              "description": "General contracting provisions (Subpart D)", "chapter_ref": "stA/ptV/sptD"},
+  {"function_id": "ACQ.PROVISIONS.SOCIOECONOMIC","name":"Socioeconomic Programs",           "domain": "ACQ", "parent_function_id": "ACQ.PROVISIONS","description": "Small business, HUBZone, and other socioeconomic programs"},
+
+  {"function_id": "ACQ.RDT_E",              "name": "Research and Engineering",               "domain": "ACQ", "parent_function_id": "",              "description": "Research, development, test and evaluation (Subpart E)", "chapter_ref": "stA/ptV/sptE"},
+  {"function_id": "ACQ.RDT_E.BASIC",        "name": "Basic Research",                         "domain": "ACQ", "parent_function_id": "ACQ.RDT_E",     "description": "Basic research programs"},
+  {"function_id": "ACQ.RDT_E.APPLIED",      "name": "Applied Research",                       "domain": "ACQ", "parent_function_id": "ACQ.RDT_E",     "description": "Applied research programs"},
+  {"function_id": "ACQ.RDT_E.ADVANCED",     "name": "Advanced Development",                   "domain": "ACQ", "parent_function_id": "ACQ.RDT_E",     "description": "Advanced technology development"},
+  {"function_id": "ACQ.RDT_E.TEST",         "name": "Test and Evaluation",                    "domain": "ACQ", "parent_function_id": "ACQ.RDT_E",     "description": "Developmental and operational test and evaluation"},
+
+  {"function_id": "ACQ.MDAP",               "name": "Major Defense Acquisition Programs",     "domain": "ACQ", "parent_function_id": "",              "description": "MDAP oversight and management (Subpart F)", "chapter_ref": "stA/ptV/sptF"},
+  {"function_id": "ACQ.MDAP.MDA",           "name": "Milestone Decision Authority",           "domain": "ACQ", "parent_function_id": "ACQ.MDAP",      "description": "Authority to approve program milestones"},
+  {"function_id": "ACQ.MDAP.ACAT",          "name": "Acquisition Category Designation",       "domain": "ACQ", "parent_function_id": "ACQ.MDAP",      "description": "Designation of acquisition categories (ACAT I-IV)"},
+  {"function_id": "ACQ.MDAP.NUNN_MCCURDY", "name": "Nunn-McCurdy Breach",                   "domain": "ACQ", "parent_function_id": "ACQ.MDAP",      "description": "Nunn-McCurdy cost breach reporting and certification"},
+  {"function_id": "ACQ.MDAP.BASELINING",    "name": "Program Baseline",                       "domain": "ACQ", "parent_function_id": "ACQ.MDAP",      "description": "Program cost, schedule, and performance baselines"},
+  {"function_id": "ACQ.MDAP.REPORTING",     "name": "MDAP Reporting",                         "domain": "ACQ", "parent_function_id": "ACQ.MDAP",      "description": "Selected Acquisition Reports and other MDAP reporting"},
+  {"function_id": "ACQ.MDAP.TERMINATION",   "name": "Program Termination",                    "domain": "ACQ", "parent_function_id": "ACQ.MDAP",      "description": "Authority to terminate acquisition programs"},
+
+  {"function_id": "ACQ.INDUSTRIAL",         "name": "Defense Industrial Base",                "domain": "ACQ", "parent_function_id": "",              "description": "Defense industrial base programs (Subpart I)", "chapter_ref": "stA/ptV/sptI"},
+  {"function_id": "ACQ.INDUSTRIAL.BASE",    "name": "Industrial Base Maintenance",            "domain": "ACQ", "parent_function_id": "ACQ.INDUSTRIAL","description": "Maintenance of essential industrial capabilities"},
+  {"function_id": "ACQ.INDUSTRIAL.PRODUCTION","name":"Defense Production",                   "domain": "ACQ", "parent_function_id": "ACQ.INDUSTRIAL","description": "Defense production priorities and allocations"},
+  {"function_id": "ACQ.INDUSTRIAL.DIBA",    "name": "Defense Industrial Base Assessment",     "domain": "ACQ", "parent_function_id": "ACQ.INDUSTRIAL","description": "Assessment of industrial base health"},
+
+  {"function_id": "ACQ.PROP",               "name": "Property and Logistics",                 "domain": "ACQ", "parent_function_id": "",              "description": "Defense property management and logistics"},
+  {"function_id": "ACQ.PROP.DISPOSAL",      "name": "Property Disposal",                      "domain": "ACQ", "parent_function_id": "ACQ.PROP",      "description": "Disposal of excess defense property"},
+  {"function_id": "ACQ.PROP.LOGISTICS",     "name": "Logistics Support",                      "domain": "ACQ", "parent_function_id": "ACQ.PROP",      "description": "Logistics support for weapon systems"},
+
+  {"function_id": "ACQ.ARMY",               "name": "Army Acquisition",                       "domain": "ACQ", "parent_function_id": "ACQ.GEN",       "description": "Army-specific acquisition authorities (Subtitle B Part IV)"},
+  {"function_id": "ACQ.NAVY",               "name": "Navy Acquisition",                       "domain": "ACQ", "parent_function_id": "ACQ.GEN",       "description": "Navy-specific acquisition authorities (Subtitle C Part IV)"},
+  {"function_id": "ACQ.AF",                 "name": "Air Force Acquisition",                  "domain": "ACQ", "parent_function_id": "ACQ.GEN",       "description": "Air Force-specific acquisition authorities (Subtitle D Part IV)"},
+
+  {"function_id": "OPS.COMMAND",            "name": "Command Authority",                      "domain": "OPS", "parent_function_id": "",              "description": "Command and control authority over military forces"},
+  {"function_id": "OPS.COMMAND.CHAIN",      "name": "Chain of Command",                       "domain": "OPS", "parent_function_id": "OPS.COMMAND",   "description": "Statutory chain of command"},
+  {"function_id": "OPS.COMMAND.COMBATANT",  "name": "Combatant Command Authority",            "domain": "OPS", "parent_function_id": "OPS.COMMAND",   "description": "Combatant commander authority (COCOM, OPCON, TACON)"},
+  {"function_id": "OPS.COMMAND.TRANSFER",   "name": "Transfer of Forces",                     "domain": "OPS", "parent_function_id": "OPS.COMMAND",   "description": "Transfer of forces between combatant commands"},
+
+  {"function_id": "OPS.DEPLOYMENT",         "name": "Force Deployment",                       "domain": "OPS", "parent_function_id": "",              "description": "Authority over deployment of military forces"},
+  {"function_id": "OPS.DEPLOYMENT.APPROVAL","name": "Deployment Approval",                   "domain": "OPS", "parent_function_id": "OPS.DEPLOYMENT","description": "Authority to approve deployments"},
+  {"function_id": "OPS.DEPLOYMENT.AUTHORITIES","name":"Deployment Authorities",             "domain": "OPS", "parent_function_id": "OPS.DEPLOYMENT","description": "Legal authorities governing deployments"},
+
+  {"function_id": "OPS.JOINT",              "name": "Joint Operations",                       "domain": "OPS", "parent_function_id": "",              "description": "Joint military operations and planning"},
+  {"function_id": "OPS.JOINT.PLANNING",     "name": "Joint Planning",                         "domain": "OPS", "parent_function_id": "OPS.JOINT",     "description": "Joint operational planning"},
+  {"function_id": "OPS.SECOPS",             "name": "Security Operations",                    "domain": "OPS", "parent_function_id": "",              "description": "Security cooperation and foreign military activities"},
+
+  {"function_id": "PERS.GEN",               "name": "Personnel General",                      "domain": "PERS","parent_function_id": "",              "description": "General military personnel authorities"},
+  {"function_id": "PERS.ACCESSION",         "name": "Accessions",                             "domain": "PERS","parent_function_id": "PERS.GEN",      "description": "Military recruitment and accession"},
+  {"function_id": "PERS.PROMOTION",         "name": "Promotions",                             "domain": "PERS","parent_function_id": "PERS.GEN",      "description": "Officer and enlisted promotions"},
+  {"function_id": "PERS.RETIREMENT",        "name": "Retirement",                             "domain": "PERS","parent_function_id": "PERS.GEN",      "description": "Military retirement authorities"},
+  {"function_id": "PERS.PAY",               "name": "Military Pay",                           "domain": "PERS","parent_function_id": "PERS.GEN",      "description": "Military pay and allowances"}
+]

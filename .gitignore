@@ -1,0 +1,28 @@
+# Kuzu graph database
+data/dod_legal.db
+
+# Staging area (large, generated)
+data/staging/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Secrets
+.env
+*.env.local
