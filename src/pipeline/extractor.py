@@ -425,25 +425,55 @@ class LLMExtractor:
         tool_name: str,
         tool_description: str,
         input_schema: dict,
+        _retries: int = 6,
     ) -> dict:
-        response = await self._client.messages.create(
-            model=self._model,
-            max_tokens=4096,
-            system=system,
-            tools=[
-                {
-                    "name": tool_name,
-                    "description": tool_description,
-                    "input_schema": input_schema,
-                }
-            ],
-            tool_choice={"type": "tool", "name": tool_name},
-            messages=messages,
-        )
-        for block in response.content:
-            if block.type == "tool_use":
-                return block.input
-        raise ValueError(f"No tool_use block in response for {tool_name}")
+        """
+        Call the Claude API with exponential backoff on rate-limit (429) errors.
+        The Anthropic SDK retries transient errors twice by default; this adds
+        a broader retry loop so the pipeline can sustain a long run without
+        human intervention even on a low-quota account.
+        """
+        import random
+
+        for attempt in range(_retries):
+            try:
+                response = await self._client.messages.create(
+                    model=self._model,
+                    max_tokens=4096,
+                    system=system,
+                    tools=[
+                        {
+                            "name": tool_name,
+                            "description": tool_description,
+                            "input_schema": input_schema,
+                        }
+                    ],
+                    tool_choice={"type": "tool", "name": tool_name},
+                    messages=messages,
+                )
+                for block in response.content:
+                    if block.type == "tool_use":
+                        return block.input
+                raise ValueError(f"No tool_use block in response for {tool_name}")
+
+            except anthropic.RateLimitError as e:
+                if attempt == _retries - 1:
+                    raise
+                # Respect retry-after header if present, otherwise back off
+                retry_after = float(
+                    getattr(e, "response", None) and
+                    e.response.headers.get("retry-after", 0) or 0
+                )
+                wait = max(retry_after, 2 ** attempt) + random.uniform(0, 1)
+                await asyncio.sleep(wait)
+
+            except anthropic.APIStatusError as e:
+                # Retry on 5xx server errors; surface everything else immediately
+                if e.status_code >= 500 and attempt < _retries - 1:
+                    wait = 2 ** attempt + random.uniform(0, 1)
+                    await asyncio.sleep(wait)
+                else:
+                    raise
 
     # ------------------------------------------------------------------
     # Helpers

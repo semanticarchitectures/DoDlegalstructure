@@ -12,7 +12,7 @@ XML_PATH = Path("/Users/kevinkelly/Downloads/usc10.xml")
 
 ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
 EXTRACTION_MODEL = "claude-sonnet-4-6"
-MAX_CONCURRENT_EXTRACTIONS = 5
+MAX_CONCURRENT_EXTRACTIONS = 3  # reduced to stay within 30k token/min rate limit
 
 # Chapter/part/subpart heading keywords for domain classification.
 # Matched case-insensitively against the combined heading context of a subsection.
