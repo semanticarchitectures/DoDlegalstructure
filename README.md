@@ -14,6 +14,45 @@ Parses the full Title 10 XML corpus, extracts statutory authority grants, delega
 
 ---
 
+## Current Progress
+
+*Last updated: 2026-02-23*
+
+### Extraction coverage
+
+| Domain | Priority | Total subsections | Staged | Loaded to graph | % complete |
+|--------|----------|:-----------------:|:------:|:---------------:|:----------:|
+| ACQ — Acquisition | 1 | 2,136 | 300 | 90 | 14% |
+| OPS — Operations/Command | 2 | 6,936 | 0 | 0 | 0% |
+| ORG — Organization | 3 | 2,245 | 0 | 0 | 0% |
+| PERS — Personnel *(excluded)* | 0 | 173 | — | — | — |
+| **Total (prioritized)** | | **11,317** | **300** | **90** | **3%** |
+
+### Staging area breakdown (ACQ)
+
+| Status | Count |
+|--------|------:|
+| Clean extractions | 177 |
+| Needs human review (delegability null, etc.) | 122 |
+| Errors (credit/rate-limit — awaiting re-run) | 1 |
+| **Total staged** | **300** |
+
+### Graph state
+
+| Node / Edge type | Count |
+|------------------|------:|
+| StatutorySection nodes | 90 |
+| AuthorityGrant nodes | 50 |
+| LegalEntity nodes | 43 |
+| Function nodes | 56 |
+| CROSS_REFERENCES edges | 66 |
+
+**What's answerable now:** ACQ-domain questions about competition/sole-source authority (§§ 3151–3224), SECDEF and CAPE mandatory obligations, HEAD_OF_AGENCY procurement duties, and pricing regulation requirements.
+
+**What's not yet in the graph:** Org hierarchy (PRESIDENT→SECDEF chain), command authority, all OPS/ORG sections, remainder of ACQ sections.
+
+---
+
 ## Architecture
 
 ```
